@@ -5,14 +5,14 @@
     "seed": "ts-node packages\\db\\prisma\\seed.ts"
   },
   "scripts": {
-    "build": "turbo build",
-    "start": "cd apps/web && yarn run start",
-    "dev": "turbo dev",
+    "build": "node init && turbo build",
+    "start": "node init && cd apps/web && yarn run start",
+    "dev": "node init && turbo dev",
     "lint": "turbo lint",
     "lint:fix": "turbo lint:fix",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky",
-    "dev:docker": "npm run prisma:docker && yarn run dev",
+    "dev:docker": "node init && npm run prisma:docker && yarn run dev",
     "prisma:docker": "cd packages/db && npx prisma migrate dev --skip-seed && npx prisma db seed"
   },
   "devDependencies": {
